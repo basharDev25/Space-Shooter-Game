@@ -1,0 +1,10 @@
+.vs/
+out/
+build/
+bin/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+*.db
