@@ -1,62 +1,34 @@
-# 🚀 Space Shooter Game
+# Space Shooter
 
-A modern, high-performance 2D arcade space shooter game built from scratch using **C++** and **Modern OpenGL (Core Profile)**. 
+A small 2D arcade shooter written in C++ with OpenGL 3.3, GLFW, GLAD, and `stb_image`. The Visual Studio solution and project folder are still named `AirHockey`; the game window identifies the game as Space Shooter.
 
-This project demonstrates core game engineering principles, focusing on low-level rendering, smooth physics, and clean code architecture without relying on heavy commercial game engines.
+## Gameplay
 
----
+- Use the Left and Right arrow keys to move the ship.
+- The game fires bullets automatically at a fixed interval; there is no Spacebar firing control in the current code.
+- Press `R` after Game Over to restart.
+- Enemies move down the screen with a horizontal oscillation. The game ends when 8 enemies escape or the player is hit 4 times.
+- Destroyed enemies add 10 points, which are currently written to the console.
 
-## ✨ Key Engineering Features
+## Dependencies
 
-* **💎 Modern OpenGL Pipeline:** Custom Vertex and Fragment shaders handling real-time rendering and automated alpha-transparency (chroma keying).
-* **🕹️ Premium Game Feel:** Fluid spaceship movement built with kinetic physics, incorporating acceleration, deceleration, and custom friction curves.
-* **👾 Dynamic Enemy Patterns:** Real-time spawning system with smooth, non-linear sine-wave ($sin$) movement configuration.
-* **💥 Frame-Based Animations:** Explosion sequences managed dynamically by slicing a single texture sheet (UV mapping) at runtime to save GPU memory.
-* **🎬 Screen-Shake Effects:** Micro-stutter and visual feedback triggered immediately during player-enemy collisions for an immersive arcade feel.
-* **♻️ Memory Optimization:** Strict object-lifecycle control using status flags to recycle active/inactive bullet and enemy vectors safely.
+- Windows and Visual Studio with the C++ desktop development workload.
+- The project targets the Visual Studio `v142` toolset for its x64 configurations.
+- GLFW headers, GLAD, and `stb_image` headers are included under `AirHockey/include`.
+- The x64 configurations link the included `AirHockey/libs/glfw3.lib` and the Windows OpenGL system library.
 
----
+## Build and run on Windows
 
-## 🛠️ Tech Stack
+1. Open `AirHockey.sln` in Visual Studio.
+2. Select the `x64` platform and either `Debug` or `Release`.
+3. Build and run the project displayed as `AirHockey` in Solution Explorer.
+4. Set the debugger working directory to the project folder, `AirHockey`, so paths such as `assets/player.png` resolve.
 
-* **Programming Language:** C++
-* **Graphics API:** Modern OpenGL v3.3 (Core Profile)
-* **Window & Input Management:** GLFW 3
-* **OpenGL Loading Library:** GLAD
-* **Image Loading Library:** `stb_image`
+The solution also lists Win32 configurations, but the repository's library configuration has only been prepared for x64. Use the x64 target.
 
----
+## Repository layout
 
-## 📁 Project Directory
+- `AirHockey/` — C++ source, Visual Studio project, headers, local libraries, and game assets.
+- `AirHockey.sln` — Visual Studio solution.
 
-```text
-AirHockey/
-├── 📂 AirHockey/
-│   ├── 📂 assets/           # Game textures and explosion sprite sheets
-│   ├── 📂 include/          # Dependency headers (GLFW, GLAD)
-│   ├── 📂 libs/             # Compiled binaries (.lib files)
-│   ├── 📄 Collision.cpp     # AABB collision detection logic
-│   ├── 📄 Game.cpp          # Core game loop, spawning algorithms, and states
-│   ├── 📄 Globals.cpp       # Global variables and object vectors
-│   ├── 📄 Renderer.cpp      # Dynamic VBO/VAO vertex drawing setup
-│   ├── 📄 Shader.cpp        # GLSL shader compilation and program linking
-│   └── 📄 Texture.cpp       # GPU texture generation and configuration
-├── 📄 AirHockey.sln         # Visual Studio Solution File
-└── 📄 README.md             # Project documentation
-
-
-## 🎮 How to Play
-
-* **`Left / Right Arrows`:** Move your spaceship smoothly across the screen.
-* **`Spacebar`:** Fire continuous, high-speed lasers.
-* **`R Key`:** Instantly restart the game after a Game Over.
-* **Game Rules:** You lose if **8 enemy planes escape** your defense grid, or if you **take 4 direct hits** from enemy ships.
-
-
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for details.
-
----
-Developed with passion and precision by **[Bashar Al-Sufyani](https://github.com/basharDev25)** 💻
+A full Windows build and runtime test have not been performed in this Linux environment. The repository does not contain a `LICENSE` file, so it does not declare an open-source license.
